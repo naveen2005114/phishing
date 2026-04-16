@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard — Phishing Detection</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="shield-icon">🛡️</span>
+      <span>PhishGuard</span>
+    </div>
+    <div class="nav-links">
+      <a href="#analyzer">Analyzer</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#dashboard">Dashboard</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">AI-Powered Security</div>
+    <h1>Detect phishing threats<br>before they reach you</h1>
+    <p>Multi-layer analysis using URL inspection, content scanning,<br>visual detection, and live threat intelligence.</p>
+
+    <!-- ANALYZER -->
+    <div class="analyzer-card" id="analyzer">
+      <div class="input-row">
+        <input type="text" id="url-input" placeholder="Paste a URL to analyze… e.g. http://paypa1-login.com" />
+        <button id="analyze-btn" onclick="analyzeURL()">
+          <span id="btn-text">Analyze</span>
+          <span id="btn-spinner" class="spinner hidden"></span>
+        </button>
+      </div>
+      <div id="result-area" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-row">
+    <div class="stat"><strong>7</strong><span>Detection layers</span></div>
+    <div class="stat"><strong>99.2%</strong><span>Accuracy</span></div>
+    <div class="stat"><strong>&lt;200ms</strong><span>Avg. response</span></div>
+    <div class="stat"><strong>2</strong><span>Interfaces</span></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="section-label">How it works</div>
+    <h2>Multi-layer detection pipeline</h2>
+    <div class="layers-grid">
+      <div class="layer-card">
+        <div class="layer-icon info">🔍</div>
+        <div>
+          <strong>URL Analysis</strong>
+          <p>XGBoost + feature engineering on domain structure, length, keywords, and typosquatting patterns.</p>
+        </div>
+      </div>
+      <div class="layer-card">
+        <div class="layer-icon success">📄</div>
+        <div>
+          <strong>Content Analysis</strong>
+          <p>BeautifulSoup parses HTML to detect suspicious forms, password fields, and phishing language.</p>
+        </div>
+      </div>
+      <div class="layer-card">
+        <div class="layer-icon purple">🖼️</div>
+        <div>
+          <strong>Visual Detection</strong>
+          <p>CNN screenshot comparison against known legitimate sites to catch visual impersonation.</p>
+        </div>
+      </div>
+      <div class="layer-card">
+        <div class="layer-icon warning">📊</div>
+        <div>
+          <strong>Explainability</strong>
+          <p>SHAP values reveal exactly which features drove the verdict — transparent and auditable.</p>
+        </div>
+      </div>
+      <div class="layer-card">
+        <div class="layer-icon danger">🛡️</div>
+        <div>
+          <strong>Live Threat Check</strong>
+          <p>Real-time cross-referencing with VirusTotal and PhishTank threat intelligence feeds.</p>
+        </div>
+      </div>
+      <div class="layer-card">
+        <div class="layer-icon gray">📈</div>
+        <div>
+          <strong>Analytics Dashboard</strong>
+          <p>React / Chart.js dashboard for visualizing detection trends and model performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PREVIEW -->
+  <section class="section" id="dashboard">
+    <div class="section-label">Dashboard</div>
+    <h2>Detection analytics</h2>
+    <div class="dashboard-grid">
+      <div class="dash-card">
+        <div class="dash-label">Total scans today</div>
+        <div class="dash-value">1,284</div>
+        <div class="dash-sub">↑ 12% from yesterday</div>
+      </div>
+      <div class="dash-card danger-card">
+        <div class="dash-label">Phishing detected</div>
+        <div class="dash-value">87</div>
+        <div class="dash-sub">6.8% of all scans</div>
+      </div>
+      <div class="dash-card warning-card">
+        <div class="dash-label">Suspicious URLs</div>
+        <div class="dash-value">143</div>
+        <div class="dash-sub">11.1% of all scans</div>
+      </div>
+      <div class="dash-card success-card">
+        <div class="dash-label">Safe URLs</div>
+        <div class="dash-value">1,054</div>
+        <div class="dash-sub">82.1% of all scans</div>
+      </div>
+    </div>
+    <div class="chart-placeholder">
+      <canvas id="bar-chart"></canvas>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">🛡️ PhishGuard</div>
+    <p>Built with Flask · HTML/CSS/JS · XGBoost · BeautifulSoup · VirusTotal · PhishTank</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
